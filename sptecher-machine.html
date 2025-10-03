@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Bases</title>
+    <!-- estilo css -->
+    <style>
+        /* estilo para o corpo da página */
+        body {
+            font-family: 'Cinzel', serif; 
+            /* Fonte da letra*/
+            font-size: 20px;
+            /* Tamanho do texto */
+            color: #000000;
+            /* Cor da letra */
+            text-shadow: 1px 1px 0 #938585ca, 
+                        2px 2px 4px rgba(61, 45, 24, 0.324);
+            /* Cria sombras para o texto */
+            letter-spacing: 1px;
+            /* Espaço entre letras */
+            background-image: url(../SPTecher-s-Machine-1.0.0/images/gameficada.png);
+            /* Imagem de fundo */
+            background-size: cover; 
+            /* faz com que a imagem preencha toda a tela */
+            background-position: center;
+            /* Centraliza a imagem */
+            background-repeat: no-repeat;
+            /* faz com que a imagem não se repita */
+            background-color: #D4AF37;
+            /* define a cor de fundo do corpo da página */
+            margin: 0;
+            /* remove margens externas */
+            padding: 0;
+            /* remove preenchimento externo */
+            height: 100vh;
+        }
+
+        /* estilo para o contêiner principal */
+        #container {
+            position: fixed;
+            /* Mantém o elemento fixo na tela mesmo quando a página é rolada */
+            top: 32%;
+            /* Define a distância do topo da tela. */
+            left: 50%;/* Posiciona o elemento horizontalmente na metade da tela. 
+            Mas sozinho alinha o canto esquerdo no centro, não o bloco inteiro. */
+            transform: translate(-50%, -50%);
+            /* Corrige o posicionamento do bloco para que fique centralizado. */
+            z-index: 1; 
+            /* garante que fique sobre a imagem */
+            margin: 100px auto;
+            /* Margem superior de 100px e centralização horizontal automática. n*/
+            padding: 0px 15px 20px 10px; 
+            /* Controla distância entre o conteúdo e a borda. */
+            background: rgba(249, 173, 50, 0.847); /* fundo translúcido */
+            border-radius: 15px;
+            box-shadow: 0 10px 55px hwb(0 0% 100% / 0.6); 
+            /* Sombra difusa abaixo do elemento. */
+            text-align: center;
+            /* Centraliza o texto dentro do bloco. */
+            width: 32%;
+            /* define a largura do contêiner */
+            margin: 50px auto;
+            /* centraliza o contêiner horizontalmente */
+            text-align: center;
+            /* alinha o conteúdo ao centro */
+        }
+
+        /* estilo para o cabeçalho */
+        h1 {
+            color: black;
+            /* define a cor do texto do cabeçalho */
+        }
+
+        /* estilo para a entrada de texto */
+        input[type="text"] {
+            width: 30%; 
+            /* Define a largura da caixa de texto */
+            padding: 8px; 
+            /* Adiciona um espaço interno entre o texto digitado e as bordas da caixa */
+            font-size: 18px; 
+            /* Define o tamanho das letras digitadas dentro do campo */
+            border: 3px solid #8b5e3c; 
+            /* cor marrom clássica */
+            border-radius: 8px; 
+            /* Arredonda os cantos da caixa de texto */
+            background-color: #fff8f0; 
+            /* Define a cor de fundo da caixa de texto */
+            outline: none; 
+            /* Remove o contorno padrão que aparece quando o campo é selecionado (focus) */
+            font-family: 'Cardo', serif; 
+            /* Define a fonte usada no texto digitado */
+            transition: all 0.3s ease; 
+            /* Faz com que mudanças de estilo da cor da borda aconteça em 0,3 segundos */
+        }
+
+        input[type="text"]:focus {
+            border-color: #d4af37; 
+            /* cor da borda */
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+            /* Sombra dourada suave */
+        }
+        
+        /* estilo para seleção e botão */
+        select,
+        button {
+            padding: 8px;
+            /* define o preenchimento interno */
+            font-size: 16px;
+            /* define o tamanho da fonte */
+            border-radius: 5px;
+            /* define o raio das bordas */
+            cursor: pointer;
+            /* altera o cursor ao passar por cima */
+        }
+
+        /* estilo para o botão */
+        button {
+            background-color: #e7221b;
+            /* define a cor de fundo do botão */
+            color: #FFFFFF;
+            /* define a cor do texto do botão */
+            border-color: #d4af37; 
+            /* cor da borda*/
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+        }
+
+        /* estilo para o botão ao passar o mouse por cima */
+        button:hover {
+            background-color: #EFB661;
+            /* altera a cor de fundo ao passar o mouse */
+        }
+
+        /* estilo para a saída de resultados */
+        #output {
+            margin-top: 20px;
+            /* define a margem superior */
+            padding: 10px;
+            /* define o preenchimento interno */
+            border-radius: 5px;
+            /* define o raio das bordas */
+            background-color: rgba(253, 206, 130, 0.58);
+            /* define a cor de fundo */
+            border: 1px solid #63666A;
+            /* define a borda */
+            text-align: left;
+            /* alinha o texto à esquerda */
+            display: none;
+            /* inicialmente oculta a saída */
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- contêiner principal -->
+    <div id="container">
+        <!-- título da página -->
+        <h1>Larissa's Machine</h1>
+        <!-- entrada de valor -->
+        <input id="inputValue" type="text" placeholder="Digite o valor">
+        <!-- seleção da base -->
+        <select id="inputBase">
+            <option value="decimal">Decimal</option>
+            <option value="hexadecimal">Hexadecimal</option>
+            <option value="octal">Octal</option>
+            <option value="binario">Binário</option>
+        </select>
+        <br><br>
+        <!-- opções de conversão -->
+        <h3>Converter para:</h3>
+        <input type="checkbox" id="convertDecimal"><label for="convertDecimal">Decimal</label>
+        <input type="checkbox" id="convertHexadecimal"><label for="convertHexadecimal">Hexadecimal</label>
+        <input type="checkbox" id="convertOctal"><label for="convertOctal">Octal</label>
+        <input type="checkbox" id="convertBinario"><label for="convertBinario">Binário</label>
+        <br><br>
+        <!-- botão de conversão -->
+        <button onclick="converter()">Converter</button>
+        <!-- saída de resultados -->
+        <div id="output"></div>
+    </div>
+    <!-- script javascript -->
+    <script>
+        // função para converter os valores
+        function converter() {
+            var inputValue = document.getElementById('inputValue').value; // obtém o valor de entrada
+            var inputBase = document.getElementById('inputBase').value; // obtém a base de entrada
+
+            // valida a entrada de acordo com a base selecionada
+            if (!validarEntrada(inputValue, inputBase)) {
+                alert('Por favor, insira um número válido para a base selecionada.');
+                return;
+            }
+
+            // converte o valor para decimal, com base na base de entrada selecionada
+            var decimalValue = parseInt(inputValue, inputBase === 'hexadecimal' ? 16 : inputBase === 'octal' ? 8 : inputBase === 'binario' ? 2 : 10);
+            var outputHTML = ''; // inicializa a variável para armazenar o html de saída
+
+            // verifica se cada opção de conversão está selecionada e adiciona o resultado ao html de saída
+            if (document.getElementById('convertDecimal').checked) {
+                output.style.display = 'block'; // exibe a saída
+                outputHTML += `<p>Decimal: ${decimalValue}</p>`; // adiciona o resultado ao html
+            }
+            if (document.getElementById('convertHexadecimal').checked) {
+                output.style.display = 'block'; // exibe a saída
+                outputHTML += `<p>Hexadecimal: ${decimalValue.toString(16).toUpperCase()}</p>`; // converte para hexadecimal e adiciona ao html
+            }
+            if (document.getElementById('convertOctal').checked) {
+                output.style.display = 'block'; // exibe a saída
+                outputHTML += `<p>Octal: ${decimalValue.toString(8)}</p>`; // converte para octal e adiciona ao html
+            }
+            if (document.getElementById('convertBinario').checked) {
+                output.style.display = 'block'; // exibe a saída
+                outputHTML += `<p>Binário: ${decimalValue.toString(2)}</p>`; // converte
+            }
+            document.getElementById('output').innerHTML = outputHTML; // atualiza o conteúdo da saída com o html gerado
+        }
+        // teste commit 
+        // Função para validar a entrada de acordo com a base selecionada
+        function validarEntrada(inputValue, inputBase) {
+
+            var validChars = ''; // String para armazenar os caracteres válidos
+
+            // Determina os caracteres válidos com base na base selecionada
+            if (inputBase === 'decimal') {
+                validChars = '0123456789'; // Para base decimal, são válidos os dígitos de 0 a 9
+            } else if (inputBase === 'hexadecimal') {
+                validChars = '0123456789ABCDEFabcdef'; // Para base hexadecimal, são válidos os dígitos de 0 a 9 e as letras de A a F
+            } else if (inputBase === 'octal') {
+                validChars = '01234567'; // Para base octal, são válidos os dígitos de 0 a 7
+            } else if (inputBase === 'binario') {
+                validChars = '01'; // Para base binária, são válidos os dígitos 0 e 1
+            }
+
+            // Verifica se cada caractere da entrada está presente na lista de caracteres válidos
+            for (var i = 0; i < inputValue.length; i++) {
+                if (validChars.indexOf(inputValue[i]) === -1) { // Se o caractere não for encontrado na lista de caracteres válidos
+                    return false; // Retorna falso indicando que a entrada é inválida
+                }
+            }
+            return true; // Retorna verdadeiro indicando que a entrada é válida
+        }
+    </script>
+</body>
+
+</html>
